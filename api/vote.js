@@ -1,5 +1,3 @@
-import { createHmac } from "node:crypto";
-
 const grades = ["1ro", "2do", "3ro", "4to", "5to", "6to", "7mo"];
 const divisions = ["A", "B", "C", "D", "E", "F", "G"];
 const validCourses = new Set(grades.flatMap((grade) => divisions.map((division) => `${grade} ${division}`)));
@@ -37,10 +35,6 @@ export default {
     }
 
     const sheetUrl = process.env.SHEETS_WEB_APP_URL || defaultSheetsUrl;
-    const secret = process.env.SHEETS_SYNC_SECRET;
-    if (!sheetUrl || !secret || secret.length < 32) {
-      return json(503, { error: "La planilla todavía no está conectada. Avisá a la persona responsable." });
-    }
 
     let data;
     try {
@@ -62,16 +56,13 @@ export default {
       return json(400, { error: "Completá todos los datos, revisá el DNI y elegí una lista." });
     }
 
-    // The sheet receives a keyed hash, never the DNI itself.
-    const dniToken = createHmac("sha256", secret).update(dni, "ascii").digest("hex");
     let upstream;
     try {
       upstream = await fetch(sheetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          secret,
-          dniToken,
+          dni,
           firstName,
           lastName,
           course,
