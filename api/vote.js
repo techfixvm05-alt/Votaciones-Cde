@@ -1,7 +1,7 @@
 const grades = ["1ro", "2do", "3ro", "4to", "5to", "6to", "7mo"];
 const divisions = ["A", "B", "C", "D", "E", "F", "G"];
 const validCourses = new Set(grades.flatMap((grade) => divisions.map((division) => `${grade} ${division}`)));
-const defaultSheetsUrl = "https://script.google.com/macros/s/AKfycbzmHX8mPx3_yA4SezxDwzVhVCM_TJFvA3lzDT0D1SsJYXna_PgPtu-IY3tr3PSoQ_7hfA/exec";
+const defaultSheetsUrl = "https://script.google.com/macros/s/AKfycbw_EFDzPAbiujYZegDy_eBmhJZlDNeaZ0_LDVN26etD0vFG30VWxns3b9K1rzUYeG919g/exec";
 
 function json(status, value) {
   return new Response(JSON.stringify(value), {
